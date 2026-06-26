@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: aiops-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - node-api
+
+  node-api:
+    build:
+      context: ./services/ingestor-node
+    container_name: aiops-node
+    ports:
+      - "3001:3001"
+    depends_on:
+      - python-api
+
+  python-api:
+    build:
+      context: ./services/ai-engine-python
+    container_name: aiops-python
+    ports:
+      - "8000:8000"
